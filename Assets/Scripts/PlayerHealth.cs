@@ -42,7 +42,7 @@ public class PlayerHealth : MonoBehaviour
     public void Die()
     {
         isDead = true;
-        Invoke("RestartGame", 0.2f);
+        Invoke("RestartGame", 0f);
     }
     // Update is called once per frame
     void Update()

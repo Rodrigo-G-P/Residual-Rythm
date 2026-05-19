@@ -175,13 +175,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 845270f7f94f83349a7104a87cb340ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBehaviour
-  target: {fileID: 2842559880575226633, guid: eca44d6d117a3944fa719b51f24a19d8, type: 3}
+  playerHealth: {fileID: 0}
   speed: 1.1
   detectionDistance: 4
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 0
-  damageAmount: 10
+  damageAmount: 25
 --- !u!50 &-3638746407365353146
 Rigidbody2D:
   serializedVersion: 5

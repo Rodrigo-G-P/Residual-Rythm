@@ -9,14 +9,13 @@ public partial class PlayerController : MonoBehaviour
     public static PlayerController Instance;
 
     [Header("Ajustes de Movimiento")]
-    public float moveSpeed = 8f;
-    [SerializeField] private float JumpForce = 8f;
+    [SerializeField] private float velocidad = 5f;
 
-    private float initialScaleX;
     private Rigidbody2D rb;
     private Animator animator;
-    private float horizontalInput = 1f;
-    private bool isOnGround;
+    private int score;
+    private Vector2 direccionMovimiento;
+    private SpriteRenderer sprite;
 
     void Awake()
     {
@@ -33,39 +32,36 @@ public partial class PlayerController : MonoBehaviour
         playerInput.defaultActionMap = "PlayerActionMap";
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+        sprite = GetComponent<SpriteRenderer>();
     }
 
     void Start()
     {
-        initialScaleX = transform.localScale.x;
     }
-    public void OnJump(InputValue value)
+    public void OnMove(InputValue value)
     {
-        if (value.isPressed && isOnGround)
-        {
-            rb.AddForce(Vector2.up * JumpForce, ForceMode2D.Impulse);
-            isOnGround = false;
-        }
+        direccionMovimiento = value.Get<Vector2>();
     }
-
-    void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (collision.gameObject.CompareTag("Suelo"))
-        {
-            isOnGround = true;
-        }
-    }
-
     void FixedUpdate()
     {
-        rb.linearVelocity = new Vector2(horizontalInput * moveSpeed, rb.linearVelocity.y);
-
-        if (animator != null)
+        //mover al jugador
+        rb.linearVelocity = direccionMovimiento * velocidad;
+        //girar el sprite si es necesario
+        if (direccionMovimiento.x < 0 && !sprite.flipX)
         {
-            animator.SetFloat("Speed", Mathf.Abs(horizontalInput));
+            sprite.flipX = false; //derecha
+        }
+        else if (direccionMovimiento.x < 0 && !sprite.flipX)
+        {
+            sprite.flipX = true; //izquierda
+        }
+        if (rb.linearVelocity.magnitude < velocidad * 1.1f)
+        {
+            // mover el jugador
+            rb.linearVelocity = direccionMovimiento * velocidad;
         }
     }
-    
+
     void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;

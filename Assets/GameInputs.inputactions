@@ -7,26 +7,70 @@
             "id": "fc781768-ff93-4359-8567-aae51c20a1c0",
             "actions": [
                 {
-                    "name": "Jump",
-                    "type": "Button",
+                    "name": "Move",
+                    "type": "Value",
                     "id": "1ed516db-9495-438e-ba54-6cd599b470db",
-                    "expectedControlType": "",
+                    "expectedControlType": "Vector2",
                     "processors": "",
                     "interactions": "",
-                    "initialStateCheck": false
+                    "initialStateCheck": true
                 }
             ],
             "bindings": [
                 {
-                    "name": "",
-                    "id": "e1670873-efcd-4b7d-a363-c213a63a45c0",
-                    "path": "<Keyboard>/space",
+                    "name": "2D Vector",
+                    "id": "3adb6601-3007-4a1a-a509-f2e2a81f1d56",
+                    "path": "2DVector",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Jump",
-                    "isComposite": false,
+                    "action": "Move",
+                    "isComposite": true,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "up",
+                    "id": "b281b665-f2ea-45bd-84df-ea4d4813232b",
+                    "path": "<Keyboard>/w",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Move",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "down",
+                    "id": "7ca89d05-558a-47d5-aee3-d32af29d8d2f",
+                    "path": "<Keyboard>/s",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Move",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "left",
+                    "id": "14d0672b-8cb9-4638-8bd0-2562736e59a7",
+                    "path": "<Keyboard>/a",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Move",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "right",
+                    "id": "02c0c097-8266-417b-a494-abfa4ff19b74",
+                    "path": "<Keyboard>/d",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Move",
+                    "isComposite": false,
+                    "isPartOfComposite": true
                 }
             ]
         }

@@ -14,38 +14,43 @@ public class BotController : MonoBehaviour
     private Vector2 chosenAvoidanceDir;
     private float avoidanceTimer;
     private float avoidanceStickiness = 0.2f;
+    private bool lookingRight = false;
 
     [Header("Attack Settings")]
     [SerializeField] private int damageAmount = 10;
-    private bool hasAttacked = false; //Evito que haga daño 2 veces
+    private bool hasAttacked = false; // Evito que haga daño 2 veces
 
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
     }
-
+    void Start()
+    {
+        if (target == null && PlayerController.Instance != null)
+        {
+            target = PlayerController.Instance.transform;
+            playerHealth = PlayerController.Instance.GetComponent<PlayerHealth>();
+        }
+    }
     void FixedUpdate()
     {
         if (target == null) return;
-
         Vector2 dirToTarget = (target.position - transform.position).normalized;
         float distance = Vector2.Distance(transform.position, target.position);
-
         // Persecución constante
         if (distance > minDistance)
         {
             Vector2 finalDir = CalculateSmartDirection(dirToTarget);
+            // Asignamos la velocidad (eliminada la línea duplicada que tenías)
             rb.linearVelocity = finalDir * speed;
-            float verticalBoost = (finalDir.y != -0.3) ? 10f : 1.0f;
-
-            rb.linearVelocity = new Vector2(finalDir.x * speed, finalDir.y * speed * verticalBoost);
+            // Controlamos el giro del sprite según hacia dónde se mueve
+            ControlRotation();
         }
         else
         {
             rb.linearVelocity = Vector2.zero;
         }
     }
-
     private Vector2 CalculateSmartDirection(Vector2 targetDir)
     {
         if (avoidanceTimer > 0)
@@ -53,16 +58,13 @@ public class BotController : MonoBehaviour
             avoidanceTimer -= Time.fixedDeltaTime;
             return chosenAvoidanceDir;
         }
-
         // Detección de obstáculos (Raycast circular)
         RaycastHit2D hitCenter = Physics2D.CircleCast(transform.position, 0.3f, targetDir, detectionDistance, obstacleLayer);
-
         if (hitCenter.collider != null)
         {
             // Intentar esquivar por los lados si hay un obstáculo
             Vector2 leftRayDir = Quaternion.Euler(0, 0, 45) * targetDir;
             Vector2 rightRayDir = Quaternion.Euler(0, 0, -45) * targetDir;
-
             RaycastHit2D hitLeft = Physics2D.Raycast(transform.position, leftRayDir, detectionDistance, obstacleLayer);
             if (hitLeft.collider == null)
             {
@@ -70,7 +72,6 @@ public class BotController : MonoBehaviour
                 avoidanceTimer = avoidanceStickiness;
                 return leftRayDir;
             }
-
             RaycastHit2D hitRight = Physics2D.Raycast(transform.position, rightRayDir, detectionDistance, obstacleLayer);
             if (hitRight.collider == null)
             {
@@ -79,36 +80,39 @@ public class BotController : MonoBehaviour
                 return rightRayDir;
             }
         }
-
         return targetDir;
+    }
+    private void ControlRotation()
+    {
+        if (rb.linearVelocity.x > 0.1f && !lookingRight)
+        {
+            RotateY();
+        }
+        else if (rb.linearVelocity.x < -0.1f && lookingRight)
+        {
+            RotateY();
+        }
+    }
+    private void RotateY()
+    {
+        lookingRight = !lookingRight;
+        transform.Rotate(0, 180, 0);
     }
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        //Verifico si ya atacó para no repetir
+        // Verifico si ya atacó para no repetir
         if (hasAttacked) return;
-
         if (collision.gameObject.CompareTag("Player"))
         {
             PlayerHealth player = collision.gameObject.GetComponent<PlayerHealth>();
-
             if (player != null)
             {
-                //Bloqueamos futuros ataques
+                // Bloqueamos que ataque de más
                 hasAttacked = true;
-
                 player.TakeDamage(damageAmount);
-
                 // El enemigo se destruye
                 Destroy(gameObject);
             }
-        }
-    }
-    void Start()
-    {
-        if (target == null && PlayerController.Instance != null)
-        {
-            target = PlayerController.Instance.transform;
-            playerHealth = PlayerController.Instance.GetComponent<PlayerHealth>();
         }
     }
 }
