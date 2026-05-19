@@ -19,7 +19,13 @@ public class BotController : MonoBehaviour
     [Header("Attack Settings")]
     [SerializeField] private int damageAmount = 10;
     private bool hasAttacked = false; // Evito que haga daño 2 veces
+    [Header("Ajustes de Tipo")]
+    [SerializeField] private int tipoEnemigo = 0;
 
+    public int ObtenerTipo()
+    {
+        return tipoEnemigo;
+    }
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();

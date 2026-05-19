@@ -51,7 +51,7 @@ public class PauseMenu : MonoBehaviour
     public void GoToMainMenu()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene("01_MainMenu");
+        SceneManager.LoadScene("Menu");
     }
 
     public void QuitGame()

@@ -182,6 +182,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   damageAmount: 25
+  tipoEnemigo: 2
 --- !u!50 &-3638746407365353146
 Rigidbody2D:
   serializedVersion: 5

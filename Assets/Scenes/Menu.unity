@@ -705,7 +705,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63bdc0bc7b715c84fad1be94c3e68ae3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuUI
-  gameSceneName: Level1
+  gameSceneName: LV1
   creditsSceneName: Credits
 --- !u!4 &1503697497
 Transform:

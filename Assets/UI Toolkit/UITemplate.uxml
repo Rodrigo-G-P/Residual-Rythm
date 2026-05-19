@@ -1,0 +1,9 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Label text="Score: " name="ScoreLabel" style="position: absolute; top: 5%; left: 5%; flex-grow: 1; color: rgb(255, 255, 255); -unity-font-style: bold;"/>
+    <ui:Label text="Time: " name="timerLabel" style="position: absolute; top: 10%; left: 5%; flex-grow: 1; color: rgb(255, 255, 255); -unity-font-style: bold;"/>
+    <ui:VisualElement name="GameOverPanel" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Sprites/Fondo/Fondo_menu.png?fileID=2800000&amp;guid=1f4bfca532f9da64399358b17293b839&amp;type=3#Fondo_menu&quot;); display: none;">
+        <ui:Button text="Main Menu" name="MenuButton" style="position: absolute; top: 200px; left: auto; align-items: center; justify-content: center; align-content: center; align-self: center;"/>
+        <ui:Label text="Score: " name="FinalScoreLabel" style="position: absolute; align-self: center; top: 100px; -unity-font-style: bold; color: rgb(255, 255, 255);"/>
+        <ui:Button text="Replay" name="ReplayButton" style="left: auto; position: absolute; align-content: center; justify-content: center; align-items: center; align-self: center; top: 150px;"/>
+    </ui:VisualElement>
+</ui:UXML>
